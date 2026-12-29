@@ -14,7 +14,7 @@
 
 ## 在线访问
 
-GitHub Pages：<https://bbylw.github.io/dnd-kit-cn/>
+GitHub Pages：<https://w404.nyc.mn/dnd-kit-cn/>（`https://bbylw.github.io/dnd-kit-cn/` 会跳转到这里）
 
 推送到 `main` 后，[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) 会自动安装依赖、构建并发布到 GitHub Pages；也可以在 Actions 页面手动触发。
 
