@@ -7,8 +7,6 @@
 一个现代、轻量、高性能、可访问且可扩展的 Web 拖放工具包
 </p>
 
-> 本文译自 [dnd-kit 官方 README](https://github.com/clauderic/dnd-kit/blob/main/README.md)，版权归原作者所有。
-
 ## 特性
 
 - **框架无关的内核：** 架构采用分层设计：框架无关的内核（`@dnd-kit/abstract`）、DOM 实现（`@dnd-kit/dom`），以及面向所选框架的轻量适配器。
