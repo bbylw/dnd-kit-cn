@@ -1,54 +1,135 @@
-# dnd-kit 中文站
+<p align="center">
+  <a href="https://dndkit.com">
+    <img alt="@dnd-kit – 用于构建拖放界面的现代工具包" src="https://raw.githubusercontent.com/clauderic/dnd-kit/main/.github/assets/dnd-kit-hero-banner.svg">
+  </a>
+</p>
+<p align="center">
+一个现代、轻量、高性能、可访问且可扩展的 Web 拖放工具包
+</p>
 
-用拖拽的方式认识 [dnd-kit](https://github.com/clauderic/dnd-kit) 的中文交互式学习站。页面里的首屏卡片、任务看板与灵感拼贴都由 `@dnd-kit/react` 实时驱动，不是静态截图。
+> 本文译自 [dnd-kit 官方 README](https://github.com/clauderic/dnd-kit/blob/main/README.md)，版权归原作者所有。
 
-> 本站为社区维护的中文站点，与 dnd-kit 官方无隶属关系。dnd-kit 代码与文档版权归其作者所有。
+## 特性
 
-## 技术栈
+- **框架无关的内核：** 架构采用分层设计：框架无关的内核（`@dnd-kit/abstract`）、DOM 实现（`@dnd-kit/dom`），以及面向所选框架的轻量适配器。
+- **支持广泛的用例：** 列表、网格、多容器、嵌套上下文、可变尺寸元素、虚拟列表、2D 游戏等。
+- **内置多种输入方式：** 支持指针、鼠标、触摸和键盘传感器。
+- **完全可定制且可扩展：** 可自定义动画、过渡、行为和样式等每个细节。可以构建自己的传感器、碰撞检测算法，自定义按键绑定等。
+- **可访问性：** 内置键盘支持、合理的默认 ARIA 属性、可自定义的读屏软件说明和实时区域（live regions）。
+- **性能：** 以性能为核心构建，支持丝滑流畅的动画。
+- **可排序：** 需要构建可排序界面？试试 `@dnd-kit/dom/sortable`，它是构建在内核之上的轻量层。
 
-- **Vite+ 1.12.0**（Vite 8.4.5 / Rolldown / Oxlint / Oxfmt / Vitest）
-- **pnpm 12.31.0**
-- **React 19** + **TypeScript 7**
-- **@dnd-kit/react 0.5.4**、**@dnd-kit/helpers 0.5.4**、**@dnd-kit/dom 0.5.4**
-- **lucide-react** 图标、**Fontsource** 可变字体（Space Grotesk / Noto Sans SC）
+<h2 align="left">快速上手</h2>
 
-## 在线访问
+<p>
+选择你偏好的框架开始使用：
+</p>
 
-GitHub Pages：<https://dnd-kit.ndjp.net/>
+<br>
+<table width="100%" cellpadding="32">
+<tr>
+<td width="50%" valign="top">
+<br>
+<img src="https://cdn.simpleicons.org/javascript/F7DF1E" height="22" alt="JavaScript" />
+<br>
 
-推送到 `main` 后，[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) 会自动安装依赖、构建并发布到 GitHub Pages；也可以在 Actions 页面手动触发。
+<strong><a href="https://dndkit.com/quickstart">Vanilla</a></strong>
 
-## 本地运行
+使用纯 JavaScript 构建拖放界面
+<br>
+
+</td>
+
+<td width="50%" valign="top">
+<br>
+<img src="https://cdn.simpleicons.org/react/61DAFB" height="22" alt="React" />
+<br>
+
+<strong><a href="https://dndkit.com/react/quickstart">React</a></strong>
+
+使用 React 组件和 Hooks 构建拖放界面
+<br><br>
+
+</td>
+</tr>
+
+<tr>
+<td width="50%" valign="top">
+<br>
+<img src="https://cdn.simpleicons.org/vue.js/4FC08D" height="22" alt="Vue" />
+<br>
+
+<strong><a href="https://dndkit.com/vue/quickstart">Vue</a></strong>
+
+使用 Vue 组合式函数和组件构建拖放界面
+<br><br>
+
+</td>
+
+<td width="50%" valign="top">
+<br>
+<img src="https://cdn.simpleicons.org/svelte/FF3E00" height="22" alt="Svelte" />
+<br>
+<strong><a href="https://dndkit.com/svelte/quickstart">Svelte</a></strong>
+
+使用 Svelte 原语和组件构建拖放界面
+<br><br>
+
+</td>
+</tr>
+
+<tr>
+<td width="50%" valign="top">
+<br>
+<img src="https://cdn.simpleicons.org/solid/2C4F7C" height="22" alt="SolidJS" />
+<br>
+
+<strong><a href="https://dndkit.com/solid/quickstart">Solid</a></strong>
+
+使用 SolidJS Hooks 和组件构建拖放界面
+<br><br>
+
+</td>
+
+<td width="50%" valign="top">
+</td>
+</tr>
+</table>
+
+## 文档
+
+访问 **[dndkit.com](https://dndkit.com)** 获取完整文档、API 参考、指南和交互式示例。
+
+## 软件包
+
+| 软件包 | 版本 | 说明 |
+| --- | --- | --- |
+| [`@dnd-kit/abstract`](https://github.com/clauderic/dnd-kit/tree/main/packages/abstract) | [![npm](https://img.shields.io/npm/v/@dnd-kit/abstract.svg)](https://npm.im/@dnd-kit/abstract) | 抽象内核 |
+| [`@dnd-kit/collision`](https://github.com/clauderic/dnd-kit/tree/main/packages/collision) | [![npm](https://img.shields.io/npm/v/@dnd-kit/collision.svg)](https://npm.im/@dnd-kit/collision) | 碰撞检测 |
+| [`@dnd-kit/dom`](https://github.com/clauderic/dnd-kit/tree/main/packages/dom) | [![npm](https://img.shields.io/npm/v/@dnd-kit/dom.svg)](https://npm.im/@dnd-kit/dom) | 框架无关的 DOM 层 |
+| [`@dnd-kit/geometry`](https://github.com/clauderic/dnd-kit/tree/main/packages/geometry) | [![npm](https://img.shields.io/npm/v/@dnd-kit/geometry.svg)](https://npm.im/@dnd-kit/geometry) | 几何工具 |
+| [`@dnd-kit/helpers`](https://github.com/clauderic/dnd-kit/tree/main/packages/helpers) | [![npm](https://img.shields.io/npm/v/@dnd-kit/helpers.svg)](https://npm.im/@dnd-kit/helpers) | 辅助函数 |
+| [`@dnd-kit/react`](https://github.com/clauderic/dnd-kit/tree/main/packages/react) | [![npm](https://img.shields.io/npm/v/@dnd-kit/react.svg)](https://npm.im/@dnd-kit/react) | React 适配器 |
+| [`@dnd-kit/solid`](https://github.com/clauderic/dnd-kit/tree/main/packages/solid) | [![npm](https://img.shields.io/npm/v/@dnd-kit/solid.svg)](https://npm.im/@dnd-kit/solid) | SolidJS 适配器 |
+| [`@dnd-kit/state`](https://github.com/clauderic/dnd-kit/tree/main/packages/state) | [![npm](https://img.shields.io/npm/v/@dnd-kit/state.svg)](https://npm.im/@dnd-kit/state) | 响应式状态管理 |
+| [`@dnd-kit/svelte`](https://github.com/clauderic/dnd-kit/tree/main/packages/svelte) | [![npm](https://img.shields.io/npm/v/@dnd-kit/svelte.svg)](https://npm.im/@dnd-kit/svelte) | Svelte 适配器 |
+| [`@dnd-kit/vue`](https://github.com/clauderic/dnd-kit/tree/main/packages/vue) | [![npm](https://img.shields.io/npm/v/@dnd-kit/vue.svg)](https://npm.im/@dnd-kit/vue) | Vue 适配器 |
+
+## 参与贡献
+
+这是一个使用 [Turborepo](https://turbo.build/) 和 [bun](https://bun.sh/) 管理的 monorepo。
 
 ```bash
-pnpm install
-pnpm dev        # 启动开发服务器
-pnpm build      # 类型检查 + 生产构建
-pnpm preview    # 预览构建产物
-pnpm lint       # Oxlint 检查
+# 安装依赖
+bun install
+
+# 构建所有软件包
+bun run build
+
+# 运行开发模式
+bun run dev
 ```
 
-## 页面内容
+## 许可证
 
-| 区块 | 说明 |
-| --- | --- |
-| 首屏 | 可拖拽排序的冲刺任务卡片，支持鼠标、触摸与键盘 |
-| 特性 | 框架无关、乐观排序、可访问性、扩展能力与适用场景 |
-| 演练场 | 多列任务看板（跨列 / 空列 / Esc 取消 / 重置）与 3×2 灵感拼贴 |
-| 核心概念 | DragDropManager、Draggable、Droppable、Sortable 的示意与代码 |
-| 快速上手 | 安装、挂载 Provider、接入 useSortable 三步，含包管理器切换与复制代码 |
-| 生态 | 分层架构示意与 React / Vue / Svelte / Solid / TypeScript 入口 |
-
-## 目录结构
-
-```text
-src/
-├── App.tsx               # 页面组装与滚动显现
-├── components/           # Header、Hero、Features、Playground、Concepts 等
-├── styles/               # 按区块拆分的样式与响应式规则
-└── index.css             # 样式入口
-```
-
-## 键盘操作
-
-在首屏卡片或演练场中：`Tab` 聚焦，`Space` 抓起，方向键移动，`Esc` 取消，再按 `Space` 放下。
+[MIT](https://github.com/clauderic/dnd-kit/blob/main/LICENSE)
