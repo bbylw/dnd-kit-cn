@@ -46,7 +46,7 @@ export function FinalCta() {
             打开官方文档
           </a>
         </div>
-        <div className="cta-note">MIT License · 免费开源 · 由社区共同维护</div>
+        <div className="cta-note">MIT License · 免费开源 · 可自由商用</div>
       </div>
     </section>
   );

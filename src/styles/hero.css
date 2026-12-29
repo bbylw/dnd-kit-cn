@@ -279,7 +279,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 0 58px 12px 4px;
+  padding: 0 4px 12px;
 }
 
 .hero-board-head strong {

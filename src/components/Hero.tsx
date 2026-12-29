@@ -74,7 +74,7 @@ function SpinBadge() {
 
 export function Hero() {
   const [items, setItems] = useState(HERO_TASKS);
-  const [note, setNote] = useState("拖动卡片，改变它们的顺序");
+  const [note, setNote] = useState("拖动卡片改变顺序，或聚焦后按 Space 抓起");
 
   const handleDragEnd = (event: DragEndEvent) => {
     if (event.canceled) {
@@ -89,6 +89,7 @@ export function Hero() {
       return;
     }
     const moved = items[initialIndex];
+    if (!moved) return;
     setItems((previous) => move(previous, event));
     setNote(`「${moved.title}」已移到第 ${index + 1} 位`);
   };

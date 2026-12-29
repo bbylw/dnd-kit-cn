@@ -1,5 +1,5 @@
 import { useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { ArrowRight, Check, Lightbulb } from "lucide-react";
+import { Check, Lightbulb } from "lucide-react";
 import { CodeBlock } from "./CodeBlock";
 import { SectionHead } from "./SectionHead";
 
@@ -105,14 +105,33 @@ export function QuickStart() {
   const step = STEPS[activeStep];
 
   const handleStepKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    const keys = ["ArrowDown", "ArrowUp", "Home", "End"];
+    if (!keys.includes(event.key)) return;
     event.preventDefault();
-    const nextIndex =
-      event.key === "ArrowDown"
-        ? (activeStep + 1) % STEPS.length
-        : (activeStep - 1 + STEPS.length) % STEPS.length;
+    let nextIndex = activeStep;
+    if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = STEPS.length - 1;
+    else if (event.key === "ArrowDown") nextIndex = (activeStep + 1) % STEPS.length;
+    else nextIndex = (activeStep - 1 + STEPS.length) % STEPS.length;
     setActiveStep(nextIndex);
     document.getElementById(`quick-tab-${STEPS[nextIndex].key}`)?.focus();
+  };
+
+  const handleManagerKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
+    if (!keys.includes(event.key)) return;
+    event.preventDefault();
+    const currentIndex = PACKAGE_MANAGERS.indexOf(packageManager);
+    let nextIndex = currentIndex;
+    if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = PACKAGE_MANAGERS.length - 1;
+    else {
+      const offset = event.key === "ArrowRight" ? 1 : -1;
+      nextIndex = (currentIndex + offset + PACKAGE_MANAGERS.length) % PACKAGE_MANAGERS.length;
+    }
+    const nextManager = PACKAGE_MANAGERS[nextIndex];
+    setPackageManager(nextManager);
+    document.getElementById(`pm-tab-${nextManager}`)?.focus();
   };
 
   const activeCode = step.key === "install" ? INSTALL_COMMANDS[packageManager] : step.code;
@@ -171,7 +190,6 @@ export function QuickStart() {
                       <strong>{item.title}</strong>
                       <small>{item.desc}</small>
                     </span>
-                    <ArrowRight size={18} className="quick-step-arrow" aria-hidden="true" />
                   </button>
                 );
               })}
@@ -197,25 +215,36 @@ export function QuickStart() {
             style={{ "--reveal-delay": "100ms" } as CSSProperties}
           >
             {step.key === "install" ? (
-              <div className="pm-tabs" role="group" aria-label="选择包管理器">
-                {PACKAGE_MANAGERS.map((manager) => (
-                  <button
-                    key={manager}
-                    type="button"
-                    className={`pm-tab${packageManager === manager ? " is-active" : ""}`}
-                    aria-pressed={packageManager === manager}
-                    onClick={() => setPackageManager(manager)}
-                  >
-                    {manager}
-                  </button>
-                ))}
+              <div
+                className="pm-tabs"
+                role="radiogroup"
+                aria-label="选择包管理器"
+                onKeyDown={handleManagerKeyDown}
+              >
+                {PACKAGE_MANAGERS.map((manager) => {
+                  const selected = packageManager === manager;
+                  return (
+                    <button
+                      key={manager}
+                      id={`pm-tab-${manager}`}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      tabIndex={selected ? 0 : -1}
+                      className={`pm-tab${selected ? " is-active" : ""}`}
+                      onClick={() => setPackageManager(manager)}
+                    >
+                      {manager}
+                    </button>
+                  );
+                })}
               </div>
             ) : null}
 
             <CodeBlock code={activeCode} filename={activeFilename} badge={step.badge} />
 
             {step.key === "install" ? (
-              <div className="quick-packages" aria-label="安装后包含的包">
+              <div className="quick-packages" role="group" aria-label="安装后包含的包">
                 <div className="quick-packages-head">
                   <span>安装后，你会得到</span>
                   <small>一次装齐，不折腾</small>
@@ -271,7 +300,7 @@ export function QuickStart() {
             <span>
               步跑通
               <br />
-              安装 → 挂载 → 连接
+              安装 · 挂载 · 连接
             </span>
           </div>
           <div className="quick-stat">

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ArrowUpRight, Keyboard, Plug, Sparkles, Zap } from "lucide-react";
+import { Keyboard, Plug, Sparkles, Zap } from "lucide-react";
 import { SectionHead } from "./SectionHead";
 
 const FRAMEWORK_CHIPS = [
@@ -33,7 +33,6 @@ export function Features() {
           <article className="feature-card feature-frameworks" data-reveal="up">
             <div className="feature-card-top">
               <span className="feature-tag">01 · 框架无关</span>
-              <ArrowUpRight size={20} aria-hidden="true" />
             </div>
             <h3>一套内核，五种写法。</h3>
             <p>

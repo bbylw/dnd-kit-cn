@@ -16,10 +16,10 @@ const RESOURCE_LINKS = [
   { label: "官方示例集", href: "https://examples.dndkit.com/" },
 ];
 
-const COMMUNITY_LINKS = [
+const PARTICIPATE_LINKS = [
   { label: "参与贡献", href: "https://github.com/clauderic/dnd-kit/blob/main/CONTRIBUTING.md" },
   { label: "问题反馈", href: "https://github.com/clauderic/dnd-kit/issues" },
-  { label: "Slack 社区", href: "https://dnd-kit.slack.com/" },
+  { label: "Slack 讨论", href: "https://dnd-kit.slack.com/" },
   { label: "npm 包", href: "https://www.npmjs.com/package/@dnd-kit/react" },
 ];
 
@@ -66,10 +66,10 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav className="footer-col" aria-label="社区链接">
-            <h3>社区</h3>
+          <nav className="footer-col" aria-label="参与链接">
+            <h3>参与</h3>
             <ul>
-              {COMMUNITY_LINKS.map((link) => (
+              {PARTICIPATE_LINKS.map((link) => (
                 <li key={link.href}>
                   <a href={link.href} target="_blank" rel="noreferrer">
                     {link.label}

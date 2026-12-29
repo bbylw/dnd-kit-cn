@@ -98,6 +98,9 @@ export function CodeBlock({ code, filename = "example.tsx", badge, compact = fal
           {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
           <span>{copied ? "已复制" : "复制"}</span>
         </button>
+        <span className="sr-only" role="status">
+          {copied ? "代码已复制到剪贴板" : ""}
+        </span>
       </div>
       <pre className="code-scroll" tabIndex={0} aria-label={`${filename} 代码示例`}>
         <code>{highlight(source)}</code>

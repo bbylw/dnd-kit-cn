@@ -1,5 +1,5 @@
 import { useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { ArrowRight, Check, GripVertical, Layers, MousePointer2, Move, Target } from "lucide-react";
+import { Check, GripVertical, Layers, MousePointer2, Move, Target } from "lucide-react";
 import { CodeBlock } from "./CodeBlock";
 import { SectionHead } from "./SectionHead";
 
@@ -269,7 +269,6 @@ export function Concepts() {
                     <strong>{concept.name}</strong>
                     <small>{concept.zh}</small>
                   </span>
-                  <ArrowRight size={18} className="concept-tab-arrow" aria-hidden="true" />
                 </button>
               );
             })}

@@ -89,19 +89,6 @@
   opacity: 0.66;
 }
 
-.concept-tab-arrow {
-  flex-shrink: 0;
-  opacity: 0.4;
-  transition:
-    transform 0.2s,
-    opacity 0.2s;
-}
-
-.concept-tab.is-active .concept-tab-arrow {
-  opacity: 1;
-  transform: translateX(3px);
-}
-
 .concept-panel {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);

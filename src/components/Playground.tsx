@@ -303,7 +303,14 @@ function KanbanBoard() {
             <Sparkles size={14} aria-hidden="true" />
             {hint}
           </span>
-          <span className="board-progress">
+          <span
+            className="board-progress"
+            role="progressbar"
+            aria-label="本周进度"
+            aria-valuemin={0}
+            aria-valuemax={totalCount}
+            aria-valuenow={doneCount}
+          >
             本周进度 <strong>{doneCount}/{totalCount}</strong>
             <span className="progress-track" aria-hidden="true">
               <i style={{ width: `${progress}%` }} />
@@ -383,6 +390,7 @@ function MosaicBoard() {
       return;
     }
     const moved = tiles[initialIndex];
+    if (!moved) return;
     setTiles((previous) => move(previous, event));
     setHint(`「${moved.label}」已移到第 ${index + 1} 格`);
   };
@@ -421,11 +429,17 @@ export function Playground() {
   const [resetCount, setResetCount] = useState(0);
 
   const handleTabKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
+    if (!keys.includes(event.key)) return;
     event.preventDefault();
     const currentIndex = DEMOS.findIndex((item) => item.key === demo);
-    const offset = event.key === "ArrowRight" ? 1 : -1;
-    const nextIndex = (currentIndex + offset + DEMOS.length) % DEMOS.length;
+    let nextIndex = currentIndex;
+    if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = DEMOS.length - 1;
+    else {
+      const offset = event.key === "ArrowRight" ? 1 : -1;
+      nextIndex = (currentIndex + offset + DEMOS.length) % DEMOS.length;
+    }
     const nextKey = DEMOS[nextIndex].key;
     setDemo(nextKey);
     document.getElementById(`demo-tab-${nextKey}`)?.focus();
@@ -451,7 +465,13 @@ export function Playground() {
 
         <div className="playground-shell" data-reveal="up">
           <div className="playground-top">
-            <div className="demo-tabs" role="tablist" aria-label="选择演示场景" onKeyDown={handleTabKeyDown}>
+            <div
+              className="demo-tabs"
+              role="tablist"
+              aria-label="选择演示场景"
+              aria-orientation="horizontal"
+              onKeyDown={handleTabKeyDown}
+            >
               {DEMOS.map((item) => {
                 const Icon = item.Icon;
                 const selected = demo === item.key;
@@ -497,11 +517,12 @@ export function Playground() {
             role="tabpanel"
             aria-labelledby={`demo-tab-${demo}`}
           >
-            {demo === "board" ? (
+            <div className="playground-pane" hidden={demo !== "board"}>
               <KanbanBoard key={`board-${resetCount}`} />
-            ) : (
+            </div>
+            <div className="playground-pane" hidden={demo !== "mosaic"}>
               <MosaicBoard key={`mosaic-${resetCount}`} />
-            )}
+            </div>
           </div>
         </div>
 

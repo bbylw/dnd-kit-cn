@@ -46,7 +46,9 @@
 
 .arch-stack {
   display: flex;
+  flex: 1;
   flex-direction: column;
+  justify-content: center;
 }
 
 .arch-layer {

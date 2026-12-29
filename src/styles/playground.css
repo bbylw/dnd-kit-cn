@@ -189,6 +189,14 @@
   box-shadow: 3px 3px 0 var(--ink);
 }
 
+.reset-button svg {
+  transition: transform 0.35s var(--ease);
+}
+
+.reset-button:hover svg {
+  transform: rotate(-70deg);
+}
+
 .reset-button:active {
   transform: translate(1px, 1px);
   box-shadow: none;
@@ -197,6 +205,10 @@
 .playground-body {
   padding: clamp(14px, 2.4vw, 26px);
   background: var(--paper);
+}
+
+.playground-pane[hidden] {
+  display: none;
 }
 
 /* Kanban */

@@ -45,7 +45,7 @@ export default function App() {
         跳到主要内容
       </a>
       <Header />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <Hero />
         <Marquee />
         <Features />
