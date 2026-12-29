@@ -75,7 +75,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="nav-shell">
-        <a href="#top" className="brand" aria-label="dnd-kit 中文站，回到顶部" onClick={() => setMenuOpen(false)}>
+        <a href="#top" className="brand" aria-label="dnd-kit，回到顶部" onClick={() => setMenuOpen(false)}>
           <Brand />
         </a>
 
@@ -132,7 +132,6 @@ export function Header() {
               <GithubIcon size={16} />
               在 GitHub 查看
             </a>
-            <span>社区中文站 · 非官方</span>
           </div>
         </div>
       ) : null}

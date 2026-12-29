@@ -233,11 +233,6 @@
   color: var(--paper);
 }
 
-.brand-footer .brand-pill {
-  background: var(--lime);
-  color: var(--ink);
-}
-
 .footer-brand p {
   max-width: 320px;
   color: rgba(246, 242, 233, 0.62);

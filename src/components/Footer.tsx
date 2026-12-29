@@ -31,14 +31,10 @@ export function Footer() {
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
-            <a href="#top" className="brand brand-footer" aria-label="dnd-kit 中文站，回到顶部">
+            <a href="#top" className="brand brand-footer" aria-label="dnd-kit，回到顶部">
               <Brand />
             </a>
-            <p>
-              用拖拽的方式，认识 dnd-kit。
-              <br />
-              一个为中文开发者准备的交互式学习站。
-            </p>
+            <p>用拖拽的方式，认识 dnd-kit。</p>
             <div className="footer-badges">
               {STACK_BADGES.map((badge) => (
                 <span key={badge}>{badge}</span>
@@ -85,7 +81,7 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© 2026 dnd-kit 中文站 · 社区维护，非官方站点。</p>
+          <p>© 2026 dnd-kit。</p>
           <p>内容基于 dnd-kit 官方仓库与文档整理，版权归原作者所有。</p>
         </div>
       </div>

@@ -2,7 +2,7 @@
   "name": "dnd-kit-cn",
   "version": "1.0.0",
   "private": true,
-  "description": "dnd-kit 中文站：交互式拖放工具包指南，使用 Vite+、pnpm 与 React 19 构建。",
+  "description": "dnd-kit：交互式拖放工具包指南，使用 Vite+、pnpm 与 React 19 构建。",
   "type": "module",
   "packageManager": "pnpm@12.31.0",
   "scripts": {

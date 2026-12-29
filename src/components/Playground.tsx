@@ -49,7 +49,7 @@ const INITIAL_BOARD: BoardItems = {
   backlog: [
     {
       id: "task-1",
-      title: "设计中文站首页视觉",
+      title: "设计站点首页视觉",
       tag: "设计",
       tone: "coral",
       priority: "高",

@@ -107,8 +107,6 @@ export function Hero() {
           <div className="hero-badge" data-reveal="up">
             <span className="badge-pulse" aria-hidden="true" />
             <span>v0.5.4 已发布</span>
-            <span className="badge-divider" aria-hidden="true" />
-            <span>社区中文站</span>
           </div>
 
           <h1 className="hero-title" data-reveal="up" style={{ "--reveal-delay": "70ms" } as CSSProperties}>

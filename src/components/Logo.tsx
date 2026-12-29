@@ -33,7 +33,6 @@ export function Brand({ compact = false }: BrandProps) {
       {!compact && (
         <>
           <span className="brand-name">dnd-kit</span>
-          <span className="brand-pill">中文站</span>
         </>
       )}
     </span>
