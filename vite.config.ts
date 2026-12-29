@@ -3,6 +3,7 @@ import { defineConfig, lazyPlugins } from "vite-plus";
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: "./",
   fmt: {},
   lint: {
     plugins: ["react", "typescript", "oxc"],

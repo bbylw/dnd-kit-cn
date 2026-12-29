@@ -12,6 +12,12 @@
 - **@dnd-kit/react 0.5.4**、**@dnd-kit/helpers 0.5.4**、**@dnd-kit/dom 0.5.4**
 - **lucide-react** 图标、**Fontsource** 可变字体（Space Grotesk / Noto Sans SC）
 
+## 在线访问
+
+GitHub Pages：<https://bbylw.github.io/dnd-kit-cn/>
+
+推送到 `main` 后，[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) 会自动安装依赖、构建并发布到 GitHub Pages；也可以在 Actions 页面手动触发。
+
 ## 本地运行
 
 ```bash
