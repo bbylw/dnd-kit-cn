@@ -1,5 +1,5 @@
 import { useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { ArrowRight, ArrowUpRight, Check, Lightbulb } from "lucide-react";
+import { ArrowRight, Check, Lightbulb } from "lucide-react";
 import { CodeBlock } from "./CodeBlock";
 import { SectionHead } from "./SectionHead";
 
@@ -252,7 +252,6 @@ export function QuickStart() {
               </span>
               <a href="https://dndkit.com/react/quickstart" target="_blank" rel="noreferrer">
                 官方 React 快速开始
-                <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
           </div>

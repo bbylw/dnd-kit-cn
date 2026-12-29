@@ -581,11 +581,6 @@
     font-size: 16px;
   }
 
-  .framework-arrow {
-    top: 16px;
-    right: 14px;
-  }
-
   .framework-body h3 {
     font-size: 17px;
   }
@@ -651,8 +646,7 @@
     padding: 0;
   }
 
-  .nav-github span,
-  .nav-github svg:last-child {
+  .nav-github span {
     display: none;
   }
 

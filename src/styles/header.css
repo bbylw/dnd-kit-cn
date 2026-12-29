@@ -190,11 +190,6 @@
   border-bottom: none;
 }
 
-.mobile-link svg {
-  margin-left: auto;
-  opacity: 0.45;
-}
-
 .mobile-link.is-active {
   color: var(--blue);
 }

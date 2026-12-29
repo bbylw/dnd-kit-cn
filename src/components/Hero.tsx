@@ -4,8 +4,6 @@ import { isSortable, useSortable } from "@dnd-kit/react/sortable";
 import { move } from "@dnd-kit/helpers";
 import {
   Accessibility,
-  ArrowDown,
-  ArrowUpRight,
   Check,
   Code,
   Compass,
@@ -134,11 +132,9 @@ export function Hero() {
           <div className="hero-actions" data-reveal="up" style={{ "--reveal-delay": "200ms" } as CSSProperties}>
             <a className="btn btn-primary btn-lg" href="#playground">
               进入演练场
-              <ArrowDown size={18} aria-hidden="true" />
             </a>
             <a className="btn btn-outline btn-lg" href="#quickstart">
               5 分钟上手
-              <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </div>
 

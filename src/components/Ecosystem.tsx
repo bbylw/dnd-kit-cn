@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ArrowDown, ArrowUpRight, Atom, Sparkles } from "lucide-react";
+import { ArrowDown, Atom, Sparkles } from "lucide-react";
 import { SectionHead } from "./SectionHead";
 
 interface Framework {
@@ -157,9 +157,6 @@ export function Ecosystem() {
                     )}
                   </span>
                 </div>
-                <span className="framework-arrow" aria-hidden="true">
-                  <ArrowUpRight size={18} />
-                </span>
                 <div className="framework-body">
                   <h3>
                     {framework.name}

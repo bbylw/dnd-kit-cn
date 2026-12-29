@@ -9,7 +9,6 @@ import {
 import { isSortable, useSortable } from "@dnd-kit/react/sortable";
 import { move } from "@dnd-kit/helpers";
 import {
-  ArrowUpRight,
   Clock,
   GripVertical,
   Kanban,
@@ -517,7 +516,6 @@ export function Playground() {
             rel="noreferrer"
           >
             查看多列表官方指南
-            <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </div>
       </div>

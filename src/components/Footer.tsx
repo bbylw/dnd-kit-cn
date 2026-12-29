@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
 import { Brand } from "./Logo";
 
 const EXPLORE_LINKS = [
@@ -65,7 +64,6 @@ export function Footer() {
                 <li key={link.href}>
                   <a href={link.href} target="_blank" rel="noreferrer">
                     {link.label}
-                    <ArrowUpRight size={13} aria-hidden="true" />
                   </a>
                 </li>
               ))}
@@ -79,7 +77,6 @@ export function Footer() {
                 <li key={link.href}>
                   <a href={link.href} target="_blank" rel="noreferrer">
                     {link.label}
-                    <ArrowUpRight size={13} aria-hidden="true" />
                   </a>
                 </li>
               ))}

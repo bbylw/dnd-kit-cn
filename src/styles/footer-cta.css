@@ -294,10 +294,6 @@
   transform: translateX(3px);
 }
 
-.footer-col a svg {
-  opacity: 0.55;
-}
-
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;

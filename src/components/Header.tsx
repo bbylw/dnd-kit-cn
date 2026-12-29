@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Brand } from "./Logo";
 import { GithubIcon } from "./GithubIcon";
 
@@ -96,7 +96,6 @@ export function Header() {
           <a className="nav-github" href={GITHUB_URL} target="_blank" rel="noreferrer">
             <GithubIcon size={16} />
             <span>GitHub</span>
-            <ArrowUpRight size={14} aria-hidden="true" />
           </a>
           <button
             type="button"
@@ -125,7 +124,6 @@ export function Header() {
               >
                 <span className="mobile-index">0{index + 1}</span>
                 {item.label}
-                <ArrowUpRight size={18} aria-hidden="true" />
               </a>
             ))}
           </nav>

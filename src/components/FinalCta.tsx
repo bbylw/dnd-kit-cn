@@ -1,4 +1,4 @@
-import { ArrowUpRight, GripVertical, Sparkles } from "lucide-react";
+import { GripVertical, Sparkles } from "lucide-react";
 import { GithubIcon } from "./GithubIcon";
 
 export function FinalCta() {
@@ -41,11 +41,9 @@ export function FinalCta() {
           <a className="btn btn-lime btn-lg" href="https://github.com/clauderic/dnd-kit" target="_blank" rel="noreferrer">
             <GithubIcon size={18} />
             查看 GitHub 仓库
-            <ArrowUpRight size={17} aria-hidden="true" />
           </a>
           <a className="btn btn-ghost-light btn-lg" href="https://dndkit.com/" target="_blank" rel="noreferrer">
             打开官方文档
-            <ArrowUpRight size={17} aria-hidden="true" />
           </a>
         </div>
         <div className="cta-note">MIT License · 免费开源 · 由社区共同维护</div>
